@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>flaweries 𐙚 digital needs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=La+Belle+Aurore&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pink:#e8b8c4;
+  --pink-soft:#faeef1;
+  --pink-dark:#c98a9b;
+  --cream:#fffaf6;
+  --beige:#efe3d8;
+  --ink:#6d5156;
+  --muted:#9a7f84;
+  --white:#ffffff;
+  --line:#f2dfe4;
+  --shadow:0 10px 28px rgba(154,114,124,0.09);
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  background-color:var(--cream);
+  background-image:
+    radial-gradient(#f2d6dd 1.1px, transparent 1.1px),
+    radial-gradient(#efe2d7 1.1px, var(--cream) 1.1px);
+  background-size:28px 28px;
+  background-position:0 0, 14px 14px;
+  color:var(--ink);
+  font-family:'Quicksand',sans-serif;
+  overflow-x:hidden;
+}
+
+header{
+  position:relative;
+  padding:52px 18px 40px;
+  text-align:center;
+  background:linear-gradient(160deg,#fbeff2 0%, #fffaf6 55%, #f4e8dc 100%);
+  border-bottom:2px dashed var(--line);
+  border-radius:0 0 42px 42px;
+  box-shadow:0 8px 30px rgba(201,138,155,0.08);
+}
+
+.doodle{
+  display:inline-block;
+  font-size:18px;
+  color:var(--pink-dark);
+  margin-bottom:4px;
+  letter-spacing:6px;
+  animation:float 3.2s ease-in-out infinite;
+}
+
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-6px)}
+}
+
+.logo{
+  font-family:'Fraunces',serif;
+  font-style:italic;
+  font-weight:600;
+  font-size:clamp(42px,9vw,68px);
+  letter-spacing:1px;
+  margin:0;
+  color:var(--ink);
+  text-shadow:3px 3px 0 #f6e1e7;
+}
+
+.tag{
+  font-family:'La Belle Aurore',cursive;
+  margin:4px 0 0;
+  color:var(--pink-dark);
+  font-size:clamp(20px,4vw,26px);
+  letter-spacing:0.5px;
+}
+
+.wrap{
+  max-width:1100px;
+  margin:auto;
+  padding:24px 16px 60px;
+}
+
+.intro{
+  text-align:center;
+  margin:10px auto 20px;
+  max-width:620px;
+  line-height:1.75;
+  font-size:15px;
+  font-weight:600;
+  color:var(--ink);
+}
+
+.intro strong{
+  font-family:'Fraunces',serif;
+  font-style:italic;
+  color:var(--pink-dark);
+  font-size:17px;
+}
+
+.pill-wrap{text-align:center;margin-bottom:22px}
+.pill{
+  display:inline-block;
+  background:#fff;
+  border:1.5px dashed var(--pink);
+  border-radius:999px;
+  padding:9px 20px;
+  font-size:12.5px;
+  font-weight:700;
+  color:var(--muted);
+  box-shadow:0 4px 14px rgba(232,184,196,0.18);
+}
+
+.toolbar{
+  display:flex;
+  justify-content:center;
+  margin:20px 0 18px;
+}
+
+.search{
+  width:min(100%,420px);
+  padding:14px 22px;
+  border:2px solid var(--line);
+  border-radius:999px;
+  background:#fff;
+  color:var(--ink);
+  font-family:'Quicksand',sans-serif;
+  font-size:14.5px;
+  font-weight:600;
+  outline:none;
+  box-shadow:var(--shadow);
+  transition:all .25s ease;
+}
+
+.search::placeholder{color:#baa0a6}
+.search:focus{
+  border-color:var(--pink);
+  box-shadow:0 0 0 4px rgba(232,184,196,0.22);
+  transform:translateY(-2px);
+}
+
+.tabs{
+  display:flex;
+  gap:9px;
+  flex-wrap:wrap;
+  justify-content:center;
+  margin:14px 0 30px;
+}
+
+.tab{
+  border:1.5px solid var(--line);
+  background:#fff;
+  color:var(--ink);
+  padding:10px 18px;
+  border-radius:999px;
+  cursor:pointer;
+  font-family:'Quicksand',sans-serif;
+  font-size:13.5px;
+  font-weight:700;
+  transition:all .22s cubic-bezier(.34,1.56,.64,1);
+  box-shadow:0 3px 10px rgba(121,92,96,0.04);
+}
+
+.tab:hover{
+  transform:translateY(-3px) scale(1.03);
+  border-color:var(--pink);
+  background:var(--pink-soft);
+}
+
+.tab.active{
+  background:var(--pink);
+  border-color:var(--pink);
+  color:#fff;
+  box-shadow:0 6px 16px rgba(201,138,155,0.32);
+  transform:translateY(-2px);
+}
+
+.section-title{
+  text-align:center;
+  font-family:'Fraunces',serif;
+  font-style:italic;
+  font-size:clamp(26px,5vw,32px);
+  font-weight:600;
+  margin:22px 0 4px;
+  color:var(--ink);
+}
+
+.section-title::before,.section-title::after{
+  content:" ✿ ";
+  font-style:normal;
+  font-size:18px;
+  color:var(--pink);
+  vertical-align:middle;
+}
+
+.sub{
+  text-align:center;
+  color:var(--muted);
+  font-size:13.5px;
+  font-weight:600;
+  margin:0 0 26px;
+}
+
+.products{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(265px,1fr));
+  gap:18px;
+}
+
+.product{
+  position:relative;
+  background:#fff;
+  border:1.5px solid var(--line);
+  border-radius:26px;
+  padding:22px 18px 18px;
+  box-shadow:var(--shadow);
+  transition:transform .28s cubic-bezier(.34,1.56,.64,1), border-color .25s ease;
+}
+
+.product:hover{
+  transform:translateY(-6px);
+  border-color:var(--pink);
+}
+
+.product::before{
+  content:"𐙚";
+  position:absolute;
+  top:-12px;
+  right:18px;
+  background:#fff;
+  color:var(--pink-dark);
+  border:1.5px solid var(--line);
+  border-radius:999px;
+  padding:1px 9px;
+  font-size:13px;
+}
+
+.product h3{
+  font-family:'Fraunces',serif;
+  font-size:20px;
+  font-weight:600;
+  margin:0 0 14px;
+  color:var(--ink);
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+
+.product h3::before{
+  content:"♡";
+  color:var(--pink-dark);
+  font-size:15px;
+}
+
+.offer-item{
+  border-top:1.5px dashed #f5e5e9;
+  padding:12px 0 8px;
+}
+
+.offer-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  font-size:13.5px;
+  font-weight:600;
+  line-height:1.4;
+}
+
+.price{
+  font-weight:700;
+  white-space:nowrap;
+  color:var(--pink-dark);
+  background:var(--pink-soft);
+  padding:3px 10px;
+  border-radius:999px;
+  font-size:13px;
+}
+
+.order{
+  display:block;
+  text-decoration:none;
+  text-align:center;
+  margin-top:9px;
+  background:var(--pink-soft);
+  border:1px solid #f0d7de;
+  color:var(--ink);
+  border-radius:14px;
+  padding:9px 12px;
+  font-size:12.5px;
+  font-weight:700;
+  transition:all .2s ease;
+}
+
+.order:hover{
+  background:var(--pink);
+  border-color:var(--pink);
+  color:#fff;
+  transform:scale(1.02);
+}
+
+.empty{
+  text-align:center;
+  padding:48px 20px;
+  color:var(--muted);
+  grid-column:1/-1;
+  background:#fff;
+  border:2px dashed var(--line);
+  border-radius:26px;
+  font-weight:600;
+}
+
+.notice{
+  margin:44px auto 0;
+  background:#fff;
+  border:2px dashed var(--pink);
+  border-radius:28px;
+  padding:26px 24px;
+  max-width:850px;
+  line-height:1.7;
+  font-size:13.5px;
+  box-shadow:var(--shadow);
+}
+
+.notice h2{
+  font-family:'Fraunces',serif;
+  font-style:italic;
+  font-size:25px;
+  margin:0 0 8px;
+  color:var(--ink);
+}
+
+.notice ol{
+  padding-left:20px;
+  margin:14px 0;
+}
+
+.notice li{
+  margin:8px 0;
+  font-weight:600;
+}
+
+.notice-foot{
+  text-align:center;
+  font-family:'La Belle Aurore',cursive;
+  font-size:22px;
+  color:var(--pink-dark);
+  margin:16px 0 0;
+}
+
+footer{
+  text-align:center;
+  color:var(--muted);
+  padding:32px 14px 40px;
+  font-size:13px;
+  font-weight:600;
+}
+
+footer span{
+  font-family:'Fraunces',serif;
+  font-style:italic;
+  color:var(--pink-dark);
+  font-size:15px;
+}
+
+a{color:inherit}
+
+@media(max-width:520px){
+  header{padding:40px 14px 32px;border-radius:0 0 30px 30px}
+  .wrap{padding:18px 12px 44px}
+  .products{grid-template-columns:1fr}
+  .tab{padding:9px 14px;font-size:12.5px}
+  .notice{padding:20px 18px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="doodle">⋆ ˚ ✿ ˖ °</div>
+  <h1 class="logo">flaweries</h1>
+  <p class="tag">a lovely place for digital needs ♡</p>
+</header>
+
+<main class="wrap">
+  <p class="intro">
+    Welcome to <strong>flaweries</strong> 𐙚<br>
+    Temukan kebutuhan digitalmu dengan mudah. Pilih kategori, cek paket dan harga, lalu pesan langsung melalui WhatsApp ya!
+  </p>
+
+  <div class="pill-wrap">
+    <span class="pill">♡ Digital products • Easy order • Friendly service ♡</span>
+  </div>
+
+  <div class="toolbar">
+    <input id="search" class="search" type="search" placeholder="Cari produk atau paket lucu di sini..." aria-label="Cari produk">
+  </div>
+
+  <nav id="tabs" class="tabs" aria-label="Kategori produk"></nav>
+
+  <h2 id="heading" class="section-title">Streaming</h2>
+  <p id="count" class="sub"></p>
+
+  <section id="products" class="products"></section>
+
+  <section class="notice">
+    <h2>Terms &amp; Conditions 𐙚</h2>
+    <p>Mohon baca ketentuan manis ini sebelum melakukan pemesanan ya:</p>
+    <ol id="tnc"></ol>
+    <p><b>Dengan melakukan pembayaran, buyer dianggap telah membaca, memahami, dan menyetujui ketentuan yang berlaku.</b></p>
+    <p class="notice-foot">Thank you for trusting our shop! Have a nice day &amp; happy shopping ♡</p>
+  </section>
+</main>
+
+<footer>
+  <span>flaweries</span> · made with love for your digital needs ✿
+</footer>
+
+<script>
+const catalog = {
+  "Streaming": {
+    "Netflix": [["1 User — 1 Hari", 6000], ["1 User — 3 Hari", 10000], ["1 User — 7 Hari", 14000], ["1 User — 1 Bulan", 25000], ["Semi Private — 1 Hari", 11000], ["Semi Private — 3 Hari", 17000], ["Semi Private — 7 Hari", 22000], ["Semi Private — 1 Bulan", 30000], ["Via Link — 3 Hari", 7000], ["Via Link — 7 Hari", 10000], ["Via Link — 1 Bulan", 17000], ["Semi Private Anti Limit — 1 Bulan", 30000], ["Disney — 3 User — 1 Hari", 8000], ["Disney — 3 User — 3 Hari", 11000], ["Disney — 3 User — 7 Hari", 15000], ["Disney — 3 User — 1 Bulan", 27000], ["Disney — 6 User — 1 Hari", 7000], ["Disney — 6 User — 3 Hari", 9000], ["Disney — 6 User — 7 Hari", 14000], ["Disney — 6 User — 1 Bulan", 20000], ["Disney — Private Standard — 1 Bulan", 30000], ["Disney — Private Premium — 1 Bulan", 80000]],
+    "Vidio": [["Sharing Mobile — 1 Bulan", 18000], ["Sharing All Device — 1 Bulan", 28000], ["Private Mobile — 1 Bulan", 29000], ["Private All Device — 1 Bulan", 40000], ["TV Only — 1 Tahun", 20000]],
+    "Loklok": [["Basic Sharing — 1 Bulan", 20000], ["Basic Private — 1 Bulan", 30000], ["Standard Sharing — 1 Bulan", 22000], ["Standard Private — 1 Bulan", 55000]],
+    "Viu": [["1 Bulan", 8000], ["2 Bulan", 15000]],
+    "WeTV": [["3 User — 1 Bulan", 18000], ["Private — 1 Bulan", 32000]],
+    "Melolo": [["Sharing — 1 Bulan", 14000], ["Sharing — 3 Bulan", 29000], ["Private — 1 Bulan", 30000]],
+    "BStation": [["Sharing — 1 Bulan", 10000], ["Sharing — 3 Bulan", 20000], ["Private — 1 Bulan", 35000]],
+    "DramaWave": [["Sharing — 1 Bulan", 25000]],
+    "DramaBox": [["Sharing — 1 Bulan", 15000]],
+    "Gagaoolala": [["Sharing — 1 Bulan", 10000]],
+    "Wibuku": [["Sharing — 1 Bulan", 10000]],
+    "MovieBox": [["Sharing — 1 Bulan", 18000], ["Sharing — 3 Bulan", 35000]],
+    "iQIYI": [["Sharing Basic — 1 Bulan", 9000], ["Sharing Standard — 1 Bulan", 10000], ["Sharing Premium — 1 Bulan", 12000], ["Premium Anti Limit — 1 Bulan", 38000], ["Private Standard — 7 Hari", 8000], ["Private Standard — 1 Bulan", 35000]]
+  },
+  "Music": {
+    "Apple Music": [["1 Bulan — Individual", 15000], ["1 Bulan — Family Plan", 13000]],
+    "Spotify": [["Individual — 1 Bulan", 24000], ["Family Plan — 1 Bulan", 25000], ["Family Plan — 2 Bulan", 38000]]
+  },
+  "Editing & Design": {
+    "CapCut": [["Sharing — 7 Hari", 7000], ["Sharing — 1 Bulan", 20000], ["Private — 7 Hari", 10000], ["Private — 1 Bulan", 30000]],
+    "Wink": [["7 Hari", 10000], ["14 Hari", 15000], ["1 Bulan", 22000]],
+    "Remini": [["Sharing — 1 Bulan", 15000]],
+    "Ibis Paint": [["Sharing — 1 Bulan", 10000]],
+    "Meitu": [["7 Hari", 10000], ["14 Hari", 20000]],
+    "Canva": [["Member — 1 Hari", 3000], ["Member — 3 Hari", 5000], ["Member — 7 Hari", 7000], ["Member — 1 Bulan", 10000], ["Design — 1 Bulan", 4000], ["Admin — 1 Bulan", 6000], ["Owner — 1 Bulan", 8000], ["Edu — 12 Bulan", 15000], ["Edu — Lifetime", 18000]]
+  },
+  "AI": {
+    "Google Drive": [["Family 2 TB — 1 Bulan", 40000]],
+    "Claude AI": [["Sharing — 1 Hari", 41000], ["Sharing — 3 Hari", 52000], ["Sharing — 7 Hari", 67000], ["Sharing — 1 Bulan", 92000], ["Private — 1 Hari", 54000], ["Private — 3 Hari", 89000], ["Private — 7 Hari", 122000], ["Private — 1 Bulan", 367000]],
+    "Gemini Private": [["1 Bulan", 15000], ["2 Bulan", 25000], ["3 Bulan", 30000]],
+    "ChatGPT": [["Go Sharing — 1 Bulan", 24000], ["Go Sharing — 3 Bulan", 27000], ["Go Private — 1 Bulan", 63000], ["Plus Sharing — 1 Bulan", 32000]]
+  },
+  "Social Media": {
+    "Get Contact": [["1 Bulan", 15000]],
+    "TikTok Followers — No Refill": [["50 Followers", 14000], ["100 Followers", 16000], ["200 Followers", 20000], ["300 Followers", 25000], ["400 Followers", 27000], ["500 Followers", 33000], ["600 Followers", 37000], ["700 Followers", 41000], ["800 Followers", 45000], ["900 Followers", 48000], ["1.000 Followers", 52000]],
+    "Followers Indo": [["50 Followers", 18000], ["100 Followers", 22000], ["200 Followers", 29000], ["300 Followers", 38000], ["400 Followers", 46000], ["500 Followers", 53000], ["600 Followers", 63000], ["700 Followers", 70000], ["800 Followers", 79000], ["900 Followers", 88000], ["1.000 Followers", 95000]],
+    "Followers Luar — Refill 30 Hari": [["50 Followers", 15000], ["100 Followers", 17000], ["200 Followers", 21000], ["300 Followers", 25000], ["400 Followers", 30000], ["500 Followers", 34000], ["600 Followers", 38000], ["700 Followers", 42000], ["800 Followers", 46000], ["900 Followers", 49000], ["1.000 Followers", 55000]]
+  },
+  "Games": {
+    "Robux via Login": [["80 Robux", 20000], ["160 Robux", 38000]],
+    "Mobile Legends Diamond": [["5 DM", 4000], ["10 DM", 7000], ["12 DM", 8000], ["15 DM", 10000], ["20 DM", 12000], ["30 DM", 14000], ["50 DM", 20000], ["85 DM", 30000], ["110 DM", 38000]]
+  },
+  "Education": {
+    "CamScanner": [["Sharing — 1 Bulan", 15000]],
+    "Wattpad": [["Sharing — 1 Bulan", 11000], ["Private — 1 Bulan", 21000]],
+    "Duolingo": [["Sharing — 1 Bulan", 15000]],
+    "Zoom Private": [["7 Hari", 8000], ["14 Hari", 11000]]
+  }
+};
+
+const terms = [
+  "Garansi berlaku selama 1 × 24 jam sejak akun/produk diterima. Wajib mengirimkan screenshot atau video saat pertama kali login dan menerima akun. Komplain harus disertai bukti dan diajukan selama masa garansi.",
+  "Satu akun hanya untuk satu perangkat. Jangan login di perangkat lain, membagikan akses, atau mengubah password/informasi akun tanpa izin seller.",
+  "Pembayaran melalui QRIS atau metode lain yang diinformasikan seller. Kirim bukti pembayaran; pesanan diproses setelah pembayaran terkonfirmasi.",
+  "Pastikan produk sesuai sebelum checkout. Mohon menunggu proses pengiriman/aktivasi sesuai estimasi. Pesanan yang sudah dibayar tidak dapat dibatalkan sepihak.",
+  "Refund tidak tersedia untuk transaksi berhasil dan produk diterima, kecuali sesuai ketentuan yang berlaku. Penggantian dipertimbangkan untuk kendala dari produk selama masa garansi.",
+  "Garansi dapat hangus jika buyer melanggar aturan penggunaan, menggunakan perangkat lain tanpa izin, mengubah akses, atau tidak memberikan bukti/komplain melewati masa garansi.",
+  "Jika aplikasi mengalami maintenance/gangguan server, buyer dimohon menunggu hingga layanan normal. Penanganan mengikuti jenis produk dan ketentuan garansi.",
+  "Buyer wajib membaca deskripsi, memastikan perangkat kompatibel, dan mengikuti instruksi penggunaan."
+];
+
+const whatsapp = "6287794769922";
+const tabs = document.getElementById("tabs");
+const products = document.getElementById("products");
+const search = document.getElementById("search");
+const heading = document.getElementById("heading");
+const count = document.getElementById("count");
+let active = Object.keys(catalog)[0];
+
+const rupiah = n => "Rp" + Number(n).toLocaleString("id-ID");
+
+function makeTabs(){
+  tabs.innerHTML = "";
+  Object.keys(catalog).forEach(cat => {
+    const b = document.createElement("button");
+    b.className = "tab" + (cat === active ? " active" : "");
+    b.textContent = cat;
+    b.onclick = () => { active = cat; makeTabs(); render(); };
+    tabs.appendChild(b);
+  });
+}
+
+function orderLink(cat, brand, name, price){
+  const msg = `Halo flaweries! Aku mau order:%0A%0AKategori: ${encodeURIComponent(cat)}%0AProduk: ${encodeURIComponent(brand)}%0APaket: ${encodeURIComponent(name)}%0AHarga: ${encodeURIComponent(rupiah(price))}%0A%0AMohon info cara pembayarannya ya. Terima kasih!`;
+  return `https://wa.me/${whatsapp}?text=${msg}`;
+}
+
+function render(){
+  const q = search.value.trim().toLowerCase();
+  heading.textContent = active;
+  products.innerHTML = "";
+  let total = 0;
+
+  Object.entries(catalog[active]).forEach(([brand, offers]) => {
+    const matches = offers.filter(([name]) => `${brand} ${name}`.toLowerCase().includes(q));
+    if(!matches.length && !brand.toLowerCase().includes(q)) return;
+
+    const card = document.createElement("article");
+    card.className = "product";
+    const h = document.createElement("h3");
+    h.textContent = brand;
+    card.appendChild(h);
+
+    (matches.length ? matches : offers).forEach(([name, price]) => {
+      if(q && !`${brand} ${name}`.toLowerCase().includes(q)) return;
+      total++;
+
+      const item = document.createElement("div");
+      item.className = "offer-item";
+
+      const row = document.createElement("div");
+      row.className = "offer-row";
+
+      const label = document.createElement("span");
+      label.textContent = name;
+
+      const val = document.createElement("span");
+      val.className = "price";
+      val.textContent = rupiah(price);
+
+      row.append(label, val);
+
+      const a = document.createElement("a");
+      a.className = "order";
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.href = orderLink(active, brand, name, price);
+      a.textContent = "Order via WhatsApp ♡";
+
+      item.append(row, a);
+      card.appendChild(item);
+    });
+
+    products.appendChild(card);
+  });
+
+  if(!total){
+    products.innerHTML = '<div class="empty">Oops, produk tidak ditemukan. Coba kata kunci lain, ya ♡</div>';
+  }
+  count.textContent = `${total} pilihan paket manis tersedia`;
+}
+
+terms.forEach(t => {
+  const li = document.createElement("li");
+  li.textContent = t;
+  document.getElementById("tnc").appendChild(li);
+});
+
+search.addEventListener("input", render);
+makeTabs();
+render();
+</script>
+</body>
+</html>
+```[cite: 1]
